@@ -1,0 +1,27 @@
+services:
+  pi-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-}
+    restart: unless-stopped
+    uts: host
+    environment:
+      PORT: "8080"
+      STATIC_DIR: /app/static
+      HOST_PROC: /host/proc
+      HOST_SYS: /host/sys
+      HOST_ROOT: /host
+      HOST_ETC: /host/etc
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/host:ro,rslave
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true

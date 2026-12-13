@@ -1,0 +1,64 @@
+.update-banner {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  max-width: min(420px, calc(100vw - 48px));
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #2f6f5e;
+  border-radius: 10px;
+  background: #10241f;
+  box-shadow: 0 18px 42px #00000066;
+}
+
+.update-banner strong {
+  display: block;
+  color: #d6fff2;
+  font-size: 14px;
+}
+
+.update-banner p {
+  margin: 6px 0 0;
+  color: #89a39a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.update-banner-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.update-banner-primary,
+.update-banner-secondary {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-banner-primary {
+  border: 1px solid #3fd6aa;
+  color: #05251f;
+  background: #40d6aa;
+}
+
+.update-banner-primary:hover {
+  background: #58e0b8;
+}
+
+.update-banner-secondary {
+  border: 1px solid #2b3944;
+  color: #a8b6bf;
+  background: #111a22;
+}
+
+.update-banner-secondary:hover {
+  border-color: #3d4d58;
+}

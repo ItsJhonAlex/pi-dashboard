@@ -1,0 +1,5 @@
+docs/
+.superpowers/
+bin/
+web/dist/
+web/node_modules/

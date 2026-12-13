@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { fetchContainers } from './api'
 import type { Container } from './types'
 import { fetchHostMetrics } from '../host-metrics/api'
 import { HostMetricsPanel } from '../host-metrics/HostMetricsPanel'
 import type { HostMetrics } from '../host-metrics/types'
+import { fetchAppVersion } from '../app-version/api'
+import { UpdateAvailableBanner } from '../app-version/UpdateAvailableBanner'
 import { formatBytes } from '../../shared/formatBytes'
 import './ContainerDashboard.css'
 
@@ -22,11 +24,15 @@ function ContainerDashboard() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
+  const [updateVersion, setUpdateVersion] = useState<string | null>(null)
+  const [updateDismissed, setUpdateDismissed] = useState(false)
+  const loadedAppVersion = useRef<string | null>(null)
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
-    const [containersResult, hostResult] = await Promise.allSettled([
+    const [containersResult, hostResult, versionResult] = await Promise.allSettled([
       fetchContainers(signal),
       fetchHostMetrics(signal),
+      fetchAppVersion(signal),
     ])
 
     if (signal?.aborted) return
@@ -49,9 +55,21 @@ function ContainerDashboard() {
         : 'No se pudieron cargar las métricas del host')
     }
 
+    if (versionResult.status === 'fulfilled') {
+      const currentVersion = versionResult.value.version
+      if (loadedAppVersion.current === null) {
+        loadedAppVersion.current = currentVersion
+      } else if (
+        !updateDismissed &&
+        currentVersion !== loadedAppVersion.current
+      ) {
+        setUpdateVersion(currentVersion)
+      }
+    }
+
     setLastUpdated(new Date())
     setLoading(false)
-  }, [])
+  }, [updateDismissed])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -90,6 +108,13 @@ function ContainerDashboard() {
 
   return (
     <main className="dashboard-shell">
+      {updateVersion && !updateDismissed && (
+        <UpdateAvailableBanner
+          version={updateVersion}
+          onReload={() => window.location.reload()}
+          onDismiss={() => setUpdateDismissed(true)}
+        />
+      )}
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="Pi Dashboard home">
           <span className="brand-mark">P</span>

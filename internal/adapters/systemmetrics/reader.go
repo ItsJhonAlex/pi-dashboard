@@ -74,6 +74,13 @@ func (reader *Reader) Read(ctx context.Context) (domainhost.Metrics, error) {
 }
 
 func systemDiskPath() string {
+	if root := strings.TrimSpace(os.Getenv("HOST_ROOT")); root != "" {
+		if root != "/" {
+			return strings.TrimRight(root, `/\`)
+		}
+		return root
+	}
+
 	if runtime.GOOS != "windows" {
 		return "/"
 	}

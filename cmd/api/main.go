@@ -31,9 +31,14 @@ func main() {
 		port = "8080"
 	}
 
+	staticDir := os.Getenv("STATIC_DIR")
+	if staticDir == "" {
+		staticDir = "web/dist"
+	}
+
 	server := &http.Server{
 		Addr:              ":" + port,
-		Handler:           httpadapter.NewRouter(listContainers, getHostMetrics),
+		Handler:           httpadapter.NewRouter(listContainers, getHostMetrics, staticDir),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
