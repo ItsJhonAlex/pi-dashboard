@@ -1,0 +1,32 @@
+.host-section { margin-bottom: 23px; padding: 19px; border: 1px solid #202d38; border-radius: 9px; background: #0e161d; }
+.host-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+.host-section-heading h2 { margin: 0; color: #e6edf1; font-size: 16px; font-weight: 620; }
+.host-section-heading p { margin: 5px 0 0; color: #8c9aa4; font-size: 12px; }
+.host-uptime { padding: 5px 8px; border: 1px solid #283b39; border-radius: 5px; color: #9cbbb3; background: #12211f; font-size: 11px; white-space: nowrap; }
+.host-error { margin-bottom: 12px; color: #efabab; font-size: 12px; }
+.host-metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.host-metric-card { min-width: 0; padding: 14px; border: 1px solid #202d38; border-radius: 7px; background: #111a22; }
+.host-metric-topline { display: flex; align-items: center; gap: 8px; }
+.host-metric-mark { width: 7px; height: 7px; flex: none; border-radius: 50%; }
+.host-metric-mark-green, .host-metric-fill-green { background: #48d2a8; }
+.host-metric-mark-blue, .host-metric-fill-blue { background: #78a9ed; }
+.host-metric-mark-violet, .host-metric-fill-violet { background: #b29ae8; }
+.host-metric-mark-amber, .host-metric-fill-amber { background: #e2b46b; }
+.host-metric-label { color: #95a2ac; font-size: 10px; font-weight: 700; letter-spacing: .45px; }
+.host-metric-value { margin: 12px 0 11px; color: #edf2f5; font-size: 23px; font-weight: 650; letter-spacing: -.5px; }
+.host-metric-track { height: 5px; overflow: hidden; border-radius: 99px; background: #25313a; }
+.host-metric-fill { display: block; height: 100%; border-radius: inherit; transition: width .25s ease; }
+.host-metric-detail { min-height: 29px; margin-top: 9px; overflow: hidden; color: #84929d; font-size: 11px; line-height: 1.4; text-overflow: ellipsis; }
+
+@media (max-width: 900px) {
+  .host-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .host-section { padding: 14px; }
+  .host-section-heading { align-items: flex-start; }
+  .host-metrics-grid { grid-template-columns: 1fr; }
+  .host-metric-card { padding: 13px; }
+  .host-metric-value { margin: 8px 0; font-size: 21px; }
+  .host-metric-detail { min-height: auto; }
+}
